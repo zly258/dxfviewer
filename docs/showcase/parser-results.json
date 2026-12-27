@@ -1,0 +1,35 @@
+[
+  {
+    "file": "planetary_gearbox_2d.dxf",
+    "bytes": 17789,
+    "entities": 39,
+    "parse_ms": [
+      21,
+      7,
+      8
+    ],
+    "median_parse_ms": 8
+  },
+  {
+    "file": "plant_layout_huge_2d.dxf",
+    "bytes": 931639,
+    "entities": 11103,
+    "parse_ms": [
+      75,
+      76,
+      67
+    ],
+    "median_parse_ms": 75
+  },
+  {
+    "file": "million_elements_stress_2d.dxf",
+    "bytes": 57877523,
+    "entities": 1000000,
+    "parse_ms": [
+      2697,
+      3173,
+      2442
+    ],
+    "median_parse_ms": 2697
+  }
+]

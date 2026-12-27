@@ -1,4 +1,4 @@
-<h1 align="center">threejs-dxf-loader</h1>
+<h1 align="center">DXFViewer · threejs-dxf-loader</h1>
 
 <p align="center">面向 2D 工程图与 3D 实体装配的 AutoCAD DXF 解析器与 Three.js 渲染器，内置中英双语单文件 CAD 查看器。</p>
 
@@ -13,6 +13,34 @@
 `threejs-dxf-loader` 用于解析 AutoCAD DXF 图纸（自动识别 UTF-8 与 GB18030/GBK 编码）并构建按图层合批的 Three.js 场景，涵盖 2D 工程几何、多岛孔洞填充、ACIS 3D 实体重建、完整 `MTEXT` 富文本渲染、空间拾取索引（`PickIndex`）以及明/暗/单色主题瞬时切换。
 
 在线示例：<https://zly258.github.io/dxfviewer/>
+
+<p align="center"><a href="./docs/images/social-preview-zh.png"><img src="./docs/images/social-preview-zh.png" width="820" alt="DXFViewer 实际图纸显示与解析实测"></a></p>
+
+<p align="center"><b><a href="https://zly258.github.io/dxfviewer/">立即在线试用</a> · <a href="./docs/showcase/">真实图纸与性能实测</a> · <a href="./examples/samples/">下载 DXF 测试图纸</a></b></p>
+
+## 真实工程图显示
+
+**设备装配图：** ASTM D638 开源拉伸试验机 MET-PMC-200，使用 [PDF2CAD 实际转换的 DXF](https://github.com/zly258/PDF2CAD/tree/main/docs/showcase/tensile) 在本项目查看器中显示。原作者 Diego Víctor Saavedra Ravier，图纸许可 [CERN-OHL-S-2.0](https://github.com/diegura386/tensile-testing-machine-astm-d638)。
+
+<p align="center"><a href="./docs/showcase/tensile-zh.png"><img src="./docs/showcase/tensile-zh.png" width="760" alt="真实设备装配图 DXF 显示效果"></a></p>
+
+**工厂总平面：** 仓库内置合成厂区图纸实例，实际浏览器显示 11,103 个图元、17 个图层。
+
+<p align="center"><a href="./docs/showcase/industrial-layout-zh.png"><img src="./docs/showcase/industrial-layout-zh.png" width="760" alt="真实工厂总平面样例显示"></a></p>
+
+| 二维行星齿轮减速器 | 三维加工中心电主轴 |
+|---|---|
+| [<img src="./docs/showcase/gearbox-zh.png" width="350" alt="减速器工程图实际显示效果">](./docs/showcase/gearbox-zh.png) | [<img src="./docs/showcase/spindle-zh.png" width="350" alt="三维电主轴实际显示效果">](./docs/showcase/spindle-zh.png) |
+
+## 解析性能实测
+
+| 仓库测试样例 | DXF 大小 | 实际解析图元数 | 解析耗时中位数 |
+|---|---:|---:|---:|
+| 机械减速器图 | 0.018 MB | 39 | 8 ms |
+| 工厂总平面 | 0.932 MB | 11,103 | 75 ms |
+| 百万图元压力文件 | 57.878 MB | 1,000,000 | 2,697 ms |
+
+Node.js 中使用真实 DXFParser 对每个文件执行 3 次解析，统计中位数，不含文件读取时间。百万图元成绩**仅指解析阶段**，不等于完整浏览器渲染、拾取或交互帧率。实际界面截图来自 1600×900 无头 Chromium 软件 WebGL 环境。[完整测试条件、原始结果、案例来源及复现步骤](./docs/showcase/README.md)。
 
 ## 核心特性
 

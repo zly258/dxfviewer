@@ -1,4 +1,4 @@
-<h1 align="center">threejs-dxf-loader</h1>
+<h1 align="center">DXFViewer · threejs-dxf-loader</h1>
 
 <p align="center">AutoCAD DXF parser and Three.js renderer for 2D engineering drawings and 3D solid assemblies, with a bundled bilingual CAD viewer.</p>
 
@@ -13,6 +13,34 @@
 `threejs-dxf-loader` parses AutoCAD DXF files (UTF-8 and GB18030/GBK) and builds batched Three.js scenes with 2D drafting geometry, multi-island hatches, ACIS 3D solid reconstruction, rich `MTEXT` rendering, spatial picking (`PickIndex`), and instant light/dark/monochrome theme switching.
 
 Live demo: <https://zly258.github.io/dxfviewer/>
+
+<p align="center"><a href="./docs/images/social-preview-en.png"><img src="./docs/images/social-preview-en.png" width="820" alt="Actual DXF viewer screenshots and measured parser benchmark"></a></p>
+
+<p align="center"><b><a href="https://zly258.github.io/dxfviewer/">Try online now</a> · <a href="./docs/showcase/">Real examples and measured results</a> · <a href="./examples/samples/">Download DXF samples</a></b></p>
+
+## Real drawing previews
+
+**Equipment assembly:** the actual MET-PMC-200 drawing from an open-hardware ASTM D638 tensile testing machine, converted by [PDF2CAD](https://github.com/zly258/PDF2CAD/tree/main/docs/showcase/tensile) and viewed here as DXF. Source: Diego Víctor Saavedra Ravier, [CERN-OHL-S-2.0 drawing source](https://github.com/diegura386/tensile-testing-machine-astm-d638).
+
+<p align="center"><a href="./docs/showcase/tensile-en.png"><img src="./docs/showcase/tensile-en.png" width="760" alt="Actual equipment assembly DXF in the viewer"></a></p>
+
+**Industrial-scale layout:** 11,103 entities across 17 layers, actual browser rendering of the repository's synthetic plant-layout DXF sample.
+
+<p align="center"><a href="./docs/showcase/industrial-layout-en.png"><img src="./docs/showcase/industrial-layout-en.png" width="760" alt="Actual industrial plant layout in the viewer"></a></p>
+
+| 2D mechanical gearbox | 3D CNC spindle head |
+|---|---|
+| [<img src="./docs/showcase/gearbox-en.png" width="350" alt="Gearbox drawing rendered in the viewer">](./docs/showcase/gearbox-en.png) | [<img src="./docs/showcase/spindle-en.png" width="350" alt="3D spindle rendered in the viewer">](./docs/showcase/spindle-en.png) |
+
+## Measured parser performance
+
+| Repository sample | DXF size | Parsed entities | Median parser time |
+|---|---:|---:|---:|
+| Mechanical gearbox | 0.018 MB | 39 | 8 ms |
+| Plant layout | 0.932 MB | 11,103 | 75 ms |
+| Million-entity stress file | 57.878 MB | 1,000,000 | 2,697 ms |
+
+Three actual Node.js parser runs per file, median measured around DXFParser.parse, excluding file reading. The million-entity benchmark measures **parsing only**, not full WebGL rendering, picking or FPS. The viewer screenshots were captured at 1600×900 in headless Chromium with software WebGL. [Test conditions, raw results, sample provenance and reproduction](./docs/showcase/README.md).
 
 ## Highlights
 

@@ -1,0 +1,30 @@
+[
+  {
+    "case": "gearbox",
+    "file": "planetary_gearbox_2d.dxf",
+    "file_bytes": 17789,
+    "viewer_status": "39 Entities · 9 Layers · 542ms",
+    "capture_elapsed_ms_including_wait": 2069
+  },
+  {
+    "case": "industrial-layout",
+    "file": "plant_layout_huge_2d.dxf",
+    "file_bytes": 931639,
+    "viewer_status": "11103 Entities · 17 Layers · 1064ms",
+    "capture_elapsed_ms_including_wait": 2301
+  },
+  {
+    "case": "spindle",
+    "file": "cnc_spindle_head_3d.dxf",
+    "file_bytes": 40284,
+    "viewer_status": "21 Entities · 8 Layers · 161ms",
+    "capture_elapsed_ms_including_wait": 1492
+  },
+  {
+    "case": "tensile",
+    "file": "MET-PMC-200.dxf",
+    "file_bytes": 862046,
+    "viewer_status": "4603 Entities · 4 Layers · 793ms",
+    "capture_elapsed_ms_including_wait": 1926
+  }
+]
