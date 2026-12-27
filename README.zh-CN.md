@@ -1,6 +1,6 @@
 <h1 align="center">DXFViewer · threejs-dxf-loader</h1>
 
-<p align="center">面向 2D 工程图与 3D 实体装配的 AutoCAD DXF 解析器与 Three.js 渲染器，内置中英双语单文件 CAD 查看器。</p>
+<p align="center"><b>在浏览器查看真实二维工程图与三维 DXF 装配：支持 GBK/UTF-8、尺寸文字、填充、块和 ACIS 实体，提供可集成的解析渲染库。</b></p>
 
 <p align="center">
   <a href="./README.md">English</a> | <a href="./README.zh-CN.md">简体中文</a>

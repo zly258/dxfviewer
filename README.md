@@ -1,6 +1,6 @@
 <h1 align="center">DXFViewer · threejs-dxf-loader</h1>
 
-<p align="center">AutoCAD DXF parser and Three.js renderer for 2D engineering drawings and 3D solid assemblies, with a bundled bilingual CAD viewer.</p>
+<p align="center"><b>View real engineering drawings and 3D DXF assemblies in the browser: GBK/UTF-8, dimensions, text, hatches, blocks and ACIS solids, with an embeddable parser and renderer.</b></p>
 
 <p align="center">
   <a href="./README.md">English</a> | <a href="./README.zh-CN.md">简体中文</a>
