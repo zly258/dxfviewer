@@ -57,35 +57,20 @@ Three actual Node.js parser runs per file, median measured around DXFParser.pars
 
 The core library under `src/dxf/` is split into focused ES modules with named, tree-shakeable exports from `src/dxf/index.js`:
 
-```text
-┌─────────────────────────────┐     ┌─────────────────────────────┐
-│   DXF Input                 │     │ 00-util.js                  │
-│   string / ArrayBuffer / URL│────▶│ Encoding (UTF-8/GBK) & ACI  │
-└─────────────────────────────┘     └──────────────┬──────────────┘
-                                                   │
-                                                   ▼
-                                    ┌─────────────────────────────┐
-                                    │ 05-parser.js (DXFParser)    │
-                                    │ Tokeniser & Entity Parser   │
-                                    └──────────────┬──────────────┘
-                                                   │
-                                                   ▼
-┌─────────────────────────────────────────────────────────────────┐
-│                    07-loader.js (DXFLoader)                     │
-│  ┌──────────────┐ ┌──────────────┐ ┌──────────────┐ ┌────────┐ │
-│  │ 01-math.js   │ │ 02-acis.js   │ │ 03-hatch.js  │ │04-text │ │
-│  │ OCS/NURBS    │ │ ACIS SAT/SAB │ │ Hatch/Dash   │ │MTEXT & │ │
-│  │ Bulge/Normals│ │ B-rep Solids │ │ Tessellation │ │Atlas   │ │
-│  └──────────────┘ └──────────────┘ └──────────────┘ └────────┘ │
-└─────────────────────────────────┬───────────────────────────────┘
-                                  │
-                                  ▼
-┌─────────────────────────────┐     ┌─────────────────────────────┐
-│ 06-batch.js                 │     │ Output & Consumers          │
-│ LayerBatchCollector         │────▶│ THREE.Group, PickRecord[],  │
-│ Per-Layer Buffers & Themes  │     │ 08-pick.js (PickIndex),     │
-└─────────────────────────────┘     │ examples/index.html Viewer  │
-                                    └─────────────────────────────┘
+```mermaid
+flowchart TB
+    Input["DXF file / URL"]
+    Parser["Encoding and DXFParser"]
+    Load["DXFLoader: geometry and text"]
+    Batch["LayerBatchCollector"]
+    Pick["PickIndex and interaction"]
+    UI["Three.js viewer"]
+    Input --> Parser
+    Parser --> Load
+    Load --> Batch
+    Batch --> UI
+    Load --> Pick
+    Pick --> UI
 ```
 
 | Path | Role |

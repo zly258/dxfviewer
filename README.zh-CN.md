@@ -57,35 +57,20 @@ Node.js 中使用真实 DXFParser 对每个文件执行 3 次解析，统计中�
 
 `src/dxf/` 下的核心代码按职责拆分为多个 ES 模块，由 `src/dxf/index.js` 提供可 tree-shaking 的命名导出：
 
-```text
-┌─────────────────────────────┐     ┌─────────────────────────────┐
-│   DXF Input                 │     │ 00-util.js                  │
-│   string / ArrayBuffer / URL│────▶│ Encoding (UTF-8/GBK) & ACI  │
-└─────────────────────────────┘     └──────────────┬──────────────┘
-                                                   │
-                                                   ▼
-                                    ┌─────────────────────────────┐
-                                    │ 05-parser.js (DXFParser)    │
-                                    │ Tokeniser & Entity Parser   │
-                                    └──────────────┬──────────────┘
-                                                   │
-                                                   ▼
-┌─────────────────────────────────────────────────────────────────┐
-│                    07-loader.js (DXFLoader)                     │
-│  ┌──────────────┐ ┌──────────────┐ ┌──────────────┐ ┌────────┐ │
-│  │ 01-math.js   │ │ 02-acis.js   │ │ 03-hatch.js  │ │04-text │ │
-│  │ OCS/NURBS    │ │ ACIS SAT/SAB │ │ Hatch/Dash   │ │MTEXT & │ │
-│  │ Bulge/Normals│ │ B-rep Solids │ │ Tessellation │ │Atlas   │ │
-│  └──────────────┘ └──────────────┘ └──────────────┘ └────────┘ │
-└─────────────────────────────────┬───────────────────────────────┘
-                                  │
-                                  ▼
-┌─────────────────────────────┐     ┌─────────────────────────────┐
-│ 06-batch.js                 │     │ Output & Consumers          │
-│ LayerBatchCollector         │────▶│ THREE.Group, PickRecord[],  │
-│ Per-Layer Buffers & Themes  │     │ 08-pick.js (PickIndex),     │
-└─────────────────────────────┘     │ examples/index.html Viewer  │
-                                    └─────────────────────────────┘
+```mermaid
+flowchart TB
+    Input["DXF 文件 / URL"]
+    Parser["编码与 DXFParser"]
+    Load["DXFLoader：几何与文字"]
+    Batch["图层合批"]
+    Pick["PickIndex 与交互"]
+    UI["Three.js 查看器"]
+    Input --> Parser
+    Parser --> Load
+    Load --> Batch
+    Batch --> UI
+    Load --> Pick
+    Pick --> UI
 ```
 
 | 路径 | 职责说明 |
